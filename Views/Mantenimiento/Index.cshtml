@@ -1,0 +1,288 @@
+﻿@model AutoTechMantenimientos3Capas.Models.Mantenimiento
+@using AutoTechMantenimientos3Capas.Models
+
+@{
+    Layout = null;
+    var lista = ViewBag.Lista as List<Mantenimiento> ?? new List<Mantenimiento>();
+    bool editando = Model.Id > 0;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AutoTech - Mantenimientos</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/styles.css" />
+</head>
+
+<body>
+
+    <header class="bg-dark text-white p-3">
+        <div class="container">
+            <h1>AutoTech</h1>
+            <p>Taller & Repuestos</p>
+
+            <nav>
+                <a class="text-white me-3" href="#registro">Registrar mantenimiento</a>
+                <a class="text-white" href="#listado">Mantenimientos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mt-4">
+
+        @if (TempData["Mensaje"] is string mensaje)
+        {
+            <div class="alert alert-success" id="mensajeExito">
+                @mensaje
+            </div>
+        }
+
+        @if (TempData["Error"] is string error)
+        {
+            <div class="alert alert-danger" id="mensajeError">
+                @error
+            </div>
+        }
+
+        <section class="card p-4 mb-4" id="registro">
+
+            <h2>
+                @(editando ? "Editar mantenimiento" : "Registrar mantenimiento")
+            </h2>
+
+            <form asp-action="Guardar" method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label>Vehiculo</label>
+
+                        <select asp-for="IdVehiculo"
+                                asp-items="ViewBag.Vehiculos"
+                                class="form-select">
+
+                            <option value="0">Seleccione una placa</option>
+
+                        </select>
+
+                        <span asp-validation-for="IdVehiculo"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Tipo de mantenimiento</label>
+
+                        <select asp-for="IdTipoMantenimiento"
+                                asp-items="ViewBag.Tipos"
+                                class="form-select">
+
+                            <option value="0">Seleccione un servicio</option>
+
+                        </select>
+
+                        <span asp-validation-for="IdTipoMantenimiento"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Fecha</label>
+
+                        <input asp-for="Fecha"
+                               type="date"
+                               asp-format="{0:yyyy-MM-dd}"
+                               class="form-control" />
+
+                        <span asp-validation-for="Fecha"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Hora</label>
+
+                        <input asp-for="Hora"
+                               type="time"
+                               asp-format="{0:hh\:mm}"
+                               class="form-control" />
+
+                        <span asp-validation-for="Hora"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Kilometraje</label>
+
+                        <input asp-for="Kilometraje"
+                               type="number"
+                               min="0"
+                               class="form-control" />
+
+                        <span asp-validation-for="Kilometraje"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Estado del mantenimiento</label>
+
+                    <div class="mt-2">
+
+                        <label class="me-3">
+                            <input asp-for="Estado" type="radio"
+                                   id="pendiente" value="Pendiente" />
+                            Pendiente
+                        </label>
+
+                        <label class="me-3">
+                            <input asp-for="Estado" type="radio"
+                                   id="proceso" value="En proceso" />
+                            En proceso
+                        </label>
+
+                        <label class="me-3">
+                            <input asp-for="Estado" type="radio"
+                                   id="finalizado" value="Finalizado" />
+                            Finalizado
+                        </label>
+
+                        <label>
+                            <input asp-for="Estado" type="radio"
+                                   id="cancelado" value="Cancelado" />
+                            Cancelado
+                        </label>
+
+                    </div>
+
+                    <span asp-validation-for="Estado"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+                    <label>Observaciones</label>
+
+                    <textarea asp-for="Observaciones"
+                              class="form-control"
+                              rows="3"
+                              maxlength="250"></textarea>
+
+                    <span asp-validation-for="Observaciones"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-warning">
+                    @(editando ? "Guardar cambios" : "Registrar mantenimiento")
+                </button>
+
+                @if (editando)
+                {
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+                }
+
+            </form>
+
+        </section>
+
+        <section class="card p-4 mb-4" id="listado">
+
+            <h2>Mantenimientos registrados</h2>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Id</th>
+                            <th>Placa</th>
+                            <th>Servicio</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Kilometraje</th>
+                            <th>Estado</th>
+                            <th>Observaciones</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in lista)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td>@item.Placa</td>
+                                <td>@item.NombreMantenimiento</td>
+                                <td>@(item.Fecha?.ToString("dd/MM/yyyy"))</td>
+                                <td>@(item.Hora?.ToString(@"hh\:mm"))</td>
+                                <td>@item.Kilometraje</td>
+                                <td>@item.Estado</td>
+                                <td>@item.Observaciones</td>
+
+                                <td>
+
+                                    <a asp-action="Index"
+                                       asp-route-idEditar="@item.Id"
+                                       class="btn btn-primary btn-sm">
+                                        Editar
+                                    </a>
+
+                                    <form asp-action="Eliminar"
+                                          method="post"
+                                          class="d-inline"
+                                          onsubmit="return confirmarEliminar();">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.Id" />
+
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm">
+                                            Eliminar
+                                        </button>
+
+                                    </form>
+
+                                </td>
+                            </tr>
+                        }
+
+                        @if (lista.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="9" class="text-center">
+                                    No hay mantenimientos registrados
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-3">
+        AutoTech - Taller & Repuestos | 2026
+    </footer>
+
+    <script src="~/js/script.js" asp-append-version="true"></script>
+
+</body>
+</html>

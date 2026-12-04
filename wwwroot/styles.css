@@ -1,0 +1,187 @@
+﻿/* Estilo general de toda la pagina */
+body {
+    background-color: #f0f2f5; /* Color de fondo */
+    font-family: Arial, sans-serif; /* Tipo de letra */
+    color: #333; /* Color del texto */
+    margin: 0; /* Quita los espacios de los bordes */
+}
+
+
+/* ---------------- ENCABEZADO ---------------- */
+
+/* Fondo de la parte superior de la pagina */
+header.bg-dark {
+    background-color: #172536 !important;
+    border-bottom: 4px solid #ffc107; /* Linea amarilla inferior */
+}
+
+/* Titulo principal AutoTech */
+header h1 {
+    font-size: 32px; /* Tamaño del titulo */
+    font-weight: bold; /* Letra en negrita */
+    margin-bottom: 5px;
+    color: #ffc107; /* Color amarillo del titulo */
+}
+
+/* Texto de Taller y Repuestos */
+header p {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+
+/* ---------------- MENU DE NAVEGACION ---------------- */
+
+/* Enlaces del menu superior */
+nav a {
+    text-decoration: none; /* Quita el subrayado */
+    font-size: 14px;
+}
+
+    /* Cambia el color al pasar el mouse por el menu */
+    nav a:hover {
+        color: #ffc107 !important;
+    }
+
+
+/* ---------------- FORMULARIO ---------------- */
+
+/* Recuadros del formulario y listado */
+.card {
+    background-color: white;
+    border: 1px solid #ddd; /* Borde gris */
+    border-radius: 8px; /* Esquinas redondeadas */
+}
+
+/* Titulos del formulario y de la tabla */
+h2 {
+    font-size: 23px;
+    color: #172536;
+    margin-bottom: 20px;
+}
+
+/* Nombres de los campos del formulario */
+label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Cajas de texto y listas desplegables */
+.form-control,
+.form-select {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px; /* Espacio interno de los campos */
+}
+
+    /* Cambia el borde cuando se selecciona un campo */
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #64748b;
+        box-shadow: none; /* Quita la sombra de Bootstrap */
+    }
+
+/* Caja de observaciones */
+textarea {
+    resize: vertical; /* Permite cambiar solo la altura */
+}
+
+/* Botones para seleccionar el estado */
+input[type="radio"] {
+    accent-color: #172536;
+}
+
+
+/* ---------------- BOTONES ---------------- */
+
+/* Boton de registrar y guardar cambios */
+.btn-warning {
+    background-color: #ffc107;
+    border: none;
+    font-weight: bold;
+    padding: 10px 20px;
+}
+
+    /* Color del boton registrar al pasar el mouse */
+    .btn-warning:hover {
+        background-color: #e0a800;
+    }
+
+/* Boton de editar mantenimiento */
+.btn-primary {
+    background-color: #245580;
+    border-color: #245580;
+}
+
+/* Boton de eliminar mantenimiento */
+.btn-danger {
+    background-color: #b93636;
+    border-color: #b93636;
+}
+
+
+/* ---------------- TABLA DE MANTENIMIENTOS ---------------- */
+
+/* Estilo general de la tabla */
+.table {
+    font-size: 14px;
+    vertical-align: middle; /* Centra el contenido verticalmente */
+}
+
+/* Fondo de los encabezados de la tabla */
+.table-dark {
+    --bs-table-bg: #172536;
+}
+
+/* Evita que los titulos de las columnas se dividan */
+.table th {
+    white-space: nowrap;
+}
+
+/* Espacio interno de cada celda */
+.table td {
+    padding: 10px;
+}
+
+/* Intenta cambiar el fondo de la fila al pasar el mouse */
+.table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* Evita que los botones de acciones se separen en otra linea */
+td:last-child {
+    white-space: nowrap;
+}
+
+
+/* ---------------- PIE DE PAGINA ---------------- */
+
+/* Parte inferior donde aparece el nombre de AutoTech */
+footer.bg-dark {
+    background-color: #172536 !important;
+    font-size: 13px;
+    border-top: 3px solid #ffc107; /* Linea amarilla superior */
+}
+
+
+/* ---------------- PANTALLAS PEQUEÑAS ---------------- */
+
+/* Ajusta los tamaños cuando se abre desde un celular */
+@media (max-width: 768px) {
+
+    /* Reduce el titulo principal */
+    header h1 {
+        font-size: 26px;
+    }
+
+    /* Reduce los titulos de las secciones */
+    h2 {
+        font-size: 20px;
+    }
+
+    /* Reduce el tamaño del texto de la tabla */
+    .table {
+        font-size: 12px;
+    }
+}
